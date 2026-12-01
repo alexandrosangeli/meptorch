@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "meptorch"
+version = "0.1.0"
+description = "PyTorch-native string method implementation for finding minimum energy paths."
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.1",
+    "scipy>=1.11",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/meptorch"]
