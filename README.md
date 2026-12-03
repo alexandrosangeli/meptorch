@@ -108,8 +108,10 @@ MEP(
 | `tol` | float | 1e-4 | Convergence tolerance |
 | `mix_coeff` | float | 0.5 | Mixing coefficient (0-1) |
 | `minimize_steps` | int | 10 | Gradient descent steps per iteration |
+| `learning_rate` | float | 0.001 | Gradient descent step size
 | `fix_init` | bool | True | Fix endpoints during minimization |
 | `verbose` | bool | False | Print progress information |
+| `maximize` | bool | False | Maximize instead of minimize
 
 ## Algorithm
 
@@ -126,6 +128,7 @@ This process repeats until convergence or maximum iterations.
 See the [`examples/`](examples/) directory for a working example:
 
 - [`gauss_movie.py`](examples/gauss_movie.py) - Generate MEP frames on Gaussian potential
+- [`mep_with_decoder.py`](examples/mep_with_decoder.py) - Generate MEP with even spacing in a different metric space
 - [`movie.sh`](examples/movie.sh) - Script to convert frames to GIF
 
 ## Project Structure
@@ -134,10 +137,11 @@ See the [`examples/`](examples/) directory for a working example:
 meptorch/
 ├── src/meptorch/
 │   ├── __init__.py
-│   └── mep.py          # Core MEP implementation
+│   └── mep.py                # Core MEP implementation
 ├── examples/
-│   ├── gauss_movie.py  # Visualization example
-│   └── movie.sh        # GIF generation script
+│   ├── gauss_movie.py        # Visualization example
+|   ├── mep_with_decoder.py   # Other metric space example
+│   └── movie.sh              # GIF generation script
 ├── pyproject.toml
 ├── environment.yml
 └── README.md

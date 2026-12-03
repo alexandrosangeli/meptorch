@@ -6,9 +6,7 @@ matplotlib.use("Agg")  # Non-interactive backend to prevent opening GUI windows
 
 from pathlib import Path
 import matplotlib.pyplot as plt
-from matplotlib import cm
 from meptorch import MEP
-from mpl_toolkits.mplot3d import Axes3D
 
 
 def make_V():
