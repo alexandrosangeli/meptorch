@@ -194,7 +194,9 @@ class MEP:
         if f is None:
             Z = self.string
         else:
-            Z = self._map_with_f(f=f, X=self.string)
+            # Use the L2 distance of the mapped/decoded structure.
+            # Output of the mapping needs to be flattened as the N discrete structures with M atoms in 3D space have shape (N, M, 3)
+            Z = self._map_with_f(f=f, X=self.string).reshape(Z.shape[0], -1)
 
         # Compute the distances between each neighboring pair of points
         segment_distances = (Z[1:] - Z[:-1]).norm(dim=1)
@@ -253,6 +255,7 @@ class MEP:
         and returns their representation in the target space (e.g., a decoder
         mapping from latent space to data space).
         """
+        # TODO: considering using the RMSD as the distance metric
         Z_list = []
         batch_size = self.batch_size
 
