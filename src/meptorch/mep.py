@@ -195,8 +195,9 @@ class MEP:
             Z = self.string
         else:
             # Use the L2 distance of the mapped/decoded structure.
+            Z = self._map_with_f(f=f, X=self.string)
             # Output of the mapping needs to be flattened as the N discrete structures with M atoms in 3D space have shape (N, M, 3)
-            Z = self._map_with_f(f=f, X=self.string).reshape(Z.shape[0], -1)
+            Z = Z.reshape(Z.shape[0], -1)
 
         # Compute the distances between each neighboring pair of points
         segment_distances = (Z[1:] - Z[:-1]).norm(dim=1)
